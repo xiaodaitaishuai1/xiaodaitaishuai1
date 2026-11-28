@@ -2,11 +2,11 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/output/snake-dark.svg">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg">
   <source media="(prefers-color-scheme: light)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/output/snake.svg">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
   <img width="100%" alt="紫色贪吃蛇沿着小呆太帅的 GitHub 贡献格子移动"
-       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/output/snake.svg">
+       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
 </picture>
 
 ## 技术栈
