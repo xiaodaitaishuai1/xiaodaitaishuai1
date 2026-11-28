@@ -20,6 +20,24 @@ jobs:
             dist/snake.svg?palette=github-light&color_snake=%237C3AED
             dist/snake-dark.svg?palette=github-dark&color_snake=%23C084FC
 
+      - name: Remove the progress bar from both animations
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          svg = "http://www.w3.org/2000/svg"
+          ET.register_namespace("", svg)
+          for path in (Path("dist/snake.svg"), Path("dist/snake-dark.svg")):
+              tree = ET.parse(path)
+              root = tree.getroot()
+              # snk v3 draws the bottom bar as rectangles with class "u".
+              for rect in root.findall(f"{{{svg}}}rect"):
+                  if "u" in rect.get("class", "").split():
+                      root.remove(rect)
+              tree.write(path, encoding="utf-8")
+          PY
+
       - name: Publish SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
