@@ -35,7 +35,7 @@ jobs:
               # Stretch the shared timeline for the snake and the disappearing dots.
               style = root.find(f"{{{svg}}}style")
               style.text, durations = re.subn(
-                  r"\b(\d+)ms\b", lambda m: f"{round(int(m[1]) / 0.75)}ms", style.text
+                  r"\b(\d+)ms\b", lambda m: f"{round(int(m[1]) / 0.85)}ms", style.text
               )
               if not durations:
                   raise ValueError(f"No animation duration found in {path}")
