@@ -21,15 +21,11 @@
   </tbody>
 </table>
 
-## 贡献图
-
-[查看 GitHub 贡献日历与活动记录 ↓](https://github.com/xiaodaitaishuai1#js-contribution-activity-description)
-
 ## GitHub 统计
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&theme=radical">
-  <img src="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&theme=default" alt="小呆太帅的 GitHub 统计，包括 Stars、提交、PR 和 Issue" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=0D1117&border_color=30363D&title_color=C084FC&icon_color=3FB950&text_color=E6EDF3&ring_color=C084FC">
+  <img src="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=FFFFFF&border_color=D1D9E0&title_color=6D28D9&icon_color=1A7F37&text_color=24292F&ring_color=7C3AED" alt="小呆太帅的 GitHub 统计，包括 Stars、提交、PR 和 Issue" width="100%">
 </picture>
 
 <!--
