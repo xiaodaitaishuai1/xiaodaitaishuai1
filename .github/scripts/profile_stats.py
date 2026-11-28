@@ -28,14 +28,13 @@ def update_card(path, total):
         raise ValueError("The statistics service did not return a complete card")
     commits.text = f"{total:,}"
     description.text = re.sub(r"Total Commits\s*:\s*[\d,.kKmM]+",
-                              f"Total public commits across both accounts: {total}", description.text)
+                              f"Total public commits: {total}", description.text)
     card.write(path, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    counts = {name: public_commits(name) for name in ("xiaodaitaishuai1", "sjianji")}
-    total = sum(counts.values())
-    print(f"Public commit counts: {counts}, total: {total}", flush=True)
+    total = public_commits("xiaodaitaishuai1")
+    print(f"Public commits for xiaodaitaishuai1: {total}", flush=True)
     ET.register_namespace("", "http://www.w3.org/2000/svg")
     for path in (Path("dist/stats.svg"), Path("dist/stats-dark.svg")):
         update_card(path, total)

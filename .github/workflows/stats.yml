@@ -31,7 +31,7 @@ jobs:
           options: username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=0D1117&border_color=30363D&title_color=C084FC&icon_color=3FB950&text_color=E6EDF3&ring_color=C084FC
           path: dist/stats-dark.svg
           fail_on_error: true
-      - name: Add public commits from both accounts
+      - name: Set public commit count for xiaodaitaishuai1
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/profile_stats.py

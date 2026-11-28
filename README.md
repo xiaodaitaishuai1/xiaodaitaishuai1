@@ -5,7 +5,7 @@
           srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg">
   <source media="(prefers-color-scheme: light)"
           srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
-  <img width="100%" alt="紫色贪吃蛇沿着 xiaodaitaishuai1 和 sjianji 的每日贡献格子移动"
+  <img width="100%" alt="紫色贪吃蛇沿着 xiaodaitaishuai1 的每日贡献格子移动"
        src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
 </picture>
 
@@ -23,7 +23,7 @@
 
 ## GitHub 统计
 
-提交数合计自 `xiaodaitaishuai1` 和 `sjianji` 的公开仓库提交，其余指标来自 `xiaodaitaishuai1`。
+统计来自 `xiaodaitaishuai1`，其中提交数仅计入该账号在公开仓库中的提交。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/stats-dark.svg">
