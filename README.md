@@ -32,6 +32,7 @@
   <img src="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&theme=default" alt="小呆太帅的 GitHub 统计，包括 Stars、提交、PR 和 Issue" width="100%">
 </picture>
 
+<!--
 ## Star History
 
 <a href="https://www.star-history.com/#xiaodaitaishuai1/myDemo,xiaodaitaishuai1/aiyifan,xiaodaitaishuai1/BoomPlay,xiaodaitaishuai1/youtube_music&Date">
@@ -40,3 +41,4 @@
     <img src="https://api.star-history.com/svg?repos=xiaodaitaishuai1/myDemo,xiaodaitaishuai1/aiyifan,xiaodaitaishuai1/BoomPlay,xiaodaitaishuai1/youtube_music&type=Date" alt="四个置顶项目的 GitHub Star 数量随时间的变化" width="100%">
   </picture>
 </a>
+-->
