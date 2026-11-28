@@ -20,7 +20,7 @@ jobs:
             dist/snake.svg?palette=github-light&color_snake=%237C3AED&color_dots=%23eff2f5,%23aceebb,%234ac26b,%232da44e,%23116329&color_dot_border=%231f23280d
             dist/snake-dark.svg?palette=github-dark&color_snake=%23C084FC&color_dots=%23151b23,%23033a16,%23196c2e,%232ea043,%2356d364&color_dot_border=%230104090d
 
-      - name: Slow both animations to half speed and remove the progress bar
+      - name: Set both animations to 0.75x speed and remove the progress bar
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -35,7 +35,7 @@ jobs:
               # Stretch the shared timeline for the snake and the disappearing dots.
               style = root.find(f"{{{svg}}}style")
               style.text, durations = re.subn(
-                  r"\b(\d+)ms\b", lambda m: f"{2 * int(m[1])}ms", style.text
+                  r"\b(\d+)ms\b", lambda m: f"{round(int(m[1]) / 0.75)}ms", style.text
               )
               if not durations:
                   raise ValueError(f"No animation duration found in {path}")
