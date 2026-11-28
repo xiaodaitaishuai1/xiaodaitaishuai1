@@ -5,7 +5,7 @@
           srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg">
   <source media="(prefers-color-scheme: light)"
           srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
-  <img width="100%" alt="紫色贪吃蛇沿着小呆太帅的 GitHub 贡献格子移动"
+  <img width="100%" alt="紫色贪吃蛇沿着 xiaodaitaishuai1 和 sjianji 的每日贡献格子移动"
        src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
 </picture>
 
@@ -23,9 +23,11 @@
 
 ## GitHub 统计
 
+提交数合计自 `xiaodaitaishuai1` 和 `sjianji` 的公开仓库提交，其余指标来自 `xiaodaitaishuai1`。
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=0D1117&border_color=30363D&title_color=C084FC&icon_color=3FB950&text_color=E6EDF3&ring_color=C084FC">
-  <img src="https://github-readme-stats.vercel.app/api?username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=FFFFFF&border_color=D1D9E0&title_color=6D28D9&icon_color=1A7F37&text_color=24292F&ring_color=7C3AED" alt="小呆太帅的 GitHub 统计，包括 Stars、提交、PR 和 Issue" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/stats.svg" alt="小呆太帅的 GitHub 统计，包括 Stars、提交、PR 和 Issue" width="100%">
 </picture>
 
 <!--
