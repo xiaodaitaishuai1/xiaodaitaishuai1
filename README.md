@@ -23,7 +23,7 @@
 
 ## 贡献图
 
-<img src="https://ghchart.rshah.org/237a42/xiaodaitaishuai1" alt="小呆太帅近一年的 GitHub 每日贡献日历" width="100%">
+[查看 GitHub 贡献日历与活动记录 ↓](https://github.com/xiaodaitaishuai1#js-contribution-activity-description)
 
 ## GitHub 统计
 
