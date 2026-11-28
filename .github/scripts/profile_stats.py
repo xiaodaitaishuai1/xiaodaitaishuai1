@@ -20,16 +20,8 @@ def public_commits(author):
     return result["total_count"]
 
 
-def write_card(path, colors, total):
-    options = {
-        "username": "xiaodaitaishuai1",
-        "show_icons": "true",
-        "include_all_commits": "true",
-        **colors,
-    }
-    with urlopen("https://github-readme-stats.vercel.app/api?" + urlencode(options), timeout=60) as response:
-        card = ET.parse(response)
-
+def update_card(path, total):
+    card = ET.parse(path)
     commits = card.find(".//*[@data-testid='commits']")
     description = card.find(".//*[@id='descId']")
     if commits is None or description is None:
@@ -45,13 +37,5 @@ if __name__ == "__main__":
     total = sum(counts.values())
     print(f"Public commit counts: {counts}, total: {total}", flush=True)
     ET.register_namespace("", "http://www.w3.org/2000/svg")
-    output = Path("dist")
-    output.mkdir(exist_ok=True)
-    write_card(output / "stats.svg", {
-        "bg_color": "FFFFFF", "border_color": "D1D9E0", "title_color": "6D28D9",
-        "icon_color": "1A7F37", "text_color": "24292F", "ring_color": "7C3AED",
-    }, total)
-    write_card(output / "stats-dark.svg", {
-        "bg_color": "0D1117", "border_color": "30363D", "title_color": "C084FC",
-        "icon_color": "3FB950", "text_color": "E6EDF3", "ring_color": "C084FC",
-    }, total)
+    for path in (Path("dist/stats.svg"), Path("dist/stats-dark.svg")):
+        update_card(path, total)

@@ -17,7 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Generate both statistics cards
+      - name: Render light statistics card
+        uses: readme-tools/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21
+        with:
+          card: stats
+          options: username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=FFFFFF&border_color=D1D9E0&title_color=6D28D9&icon_color=1A7F37&text_color=24292F&ring_color=7C3AED
+          path: dist/stats.svg
+          fail_on_error: true
+      - name: Render dark statistics card
+        uses: readme-tools/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21
+        with:
+          card: stats
+          options: username=xiaodaitaishuai1&show_icons=true&include_all_commits=true&bg_color=0D1117&border_color=30363D&title_color=C084FC&icon_color=3FB950&text_color=E6EDF3&ring_color=C084FC
+          path: dist/stats-dark.svg
+          fail_on_error: true
+      - name: Add public commits from both accounts
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/profile_stats.py
