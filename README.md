@@ -21,6 +21,10 @@
   </tbody>
 </table>
 
+## 贡献图
+
+<img src="https://ghchart.rshah.org/237a42/xiaodaitaishuai1" alt="小呆太帅近一年的 GitHub 每日贡献日历" width="100%">
+
 ## GitHub 统计
 
 <picture>
