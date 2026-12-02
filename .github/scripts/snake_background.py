@@ -1,8 +1,10 @@
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from base64 import b64encode
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageSequence
 
@@ -11,14 +13,24 @@ SVG = 'http://www.w3.org/2000/svg'
 SNAKE_SPEED = 0.85
 
 
-def wallpaper_layer(x, y, width, height, gif):
-    tile_width, tile_height = gif.size
-    columns = min(gif.n_frames, 10)
-    rows = (gif.n_frames + columns - 1) // columns
+def decode_wallpaper(video, frames):
+    subprocess.run([
+        'ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin',
+        '-i', str(video), '-map', '0:v:0', '-an',
+        '-vf', 'fps=12,scale=320:-2:flags=lanczos',
+        '-c:v', 'libwebp_anim', '-lossless', '1', '-compression_level', '2',
+        '-loop', '0', str(frames),
+    ], check=True)
+
+
+def wallpaper_layer(x, y, width, height, wallpaper):
+    tile_width, tile_height = wallpaper.size
+    columns = min(wallpaper.n_frames, 10)
+    rows = (wallpaper.n_frames + columns - 1) // columns
     atlas = Image.new('RGB', (tile_width * columns, tile_height * rows))
     offsets, starts = [], []
     duration = 0
-    for index, frame in enumerate(ImageSequence.Iterator(gif)):
+    for index, frame in enumerate(ImageSequence.Iterator(wallpaper)):
         left = index % columns * tile_width
         top = index // columns * tile_height
         atlas.paste(frame.convert('RGB'), (left, top))
@@ -27,14 +39,14 @@ def wallpaper_layer(x, y, width, height, gif):
         duration += max(10, frame.info.get('duration', 0))
 
     encoded = BytesIO()
-    atlas.save(encoded, 'JPEG', quality=82, optimize=True)
+    atlas.save(encoded, 'WEBP', quality=82)
     layer = ET.Element(f'{{{SVG}}}svg', {
         'x': f'{x:g}', 'y': f'{y:g}', 'width': f'{width:g}', 'height': f'{height:g}',
         'viewBox': f'0 0 {tile_width} {tile_height}', 'overflow': 'hidden',
     })
     image = ET.SubElement(layer, f'{{{SVG}}}image', {
         'width': str(atlas.width), 'height': str(atlas.height),
-        'href': 'data:image/jpeg;base64,' + b64encode(encoded.getvalue()).decode('ascii'),
+        'href': 'data:image/webp;base64,' + b64encode(encoded.getvalue()).decode('ascii'),
     })
     # Animate the atlas within the SVG so it plays when GitHub loads it as an image.
     ET.SubElement(image, f'{{{SVG}}}animateTransform', {
@@ -48,7 +60,7 @@ def wallpaper_layer(x, y, width, height, gif):
     return layer
 
 
-def decorate_snake(root, gif):
+def decorate_snake(root, wallpaper):
     style = root.find(f'{{{SVG}}}style')
     if style is None or not style.text:
         raise ValueError('Missing snake stylesheet')
@@ -67,18 +79,21 @@ def decorate_snake(root, gif):
             root.remove(rect)
 
     x, y, width, height = map(float, root.attrib['viewBox'].split())
-    wallpaper_height = width * gif.height / gif.width
+    wallpaper_height = width * wallpaper.height / wallpaper.width
     canvas_height = max(height, wallpaper_height)
     center_y = y + height / 2
     root.set('viewBox', f'{x:g} {center_y - canvas_height / 2:g} {width:g} {canvas_height:g}')
     root.set('height', f'{canvas_height:g}')
-    root.insert(0, wallpaper_layer(x, center_y - wallpaper_height / 2, width, wallpaper_height, gif))
+    root.insert(0, wallpaper_layer(x, center_y - wallpaper_height / 2, width, wallpaper_height, wallpaper))
 
 
 if __name__ == '__main__':
     ET.register_namespace('', SVG)
-    for path in (Path('dist/snake.svg'), Path('dist/snake-dark.svg')):
-        tree = ET.parse(path)
-        with Image.open('assets/snake-wallpaper.gif') as gif:
-            decorate_snake(tree.getroot(), gif)
-        tree.write(path, encoding='utf-8')
+    with TemporaryDirectory() as work_dir:
+        frames = Path(work_dir) / 'wallpaper.webp'
+        decode_wallpaper(Path('assets/snake-wallpaper.mp4'), frames)
+        with Image.open(frames) as wallpaper:
+            for path in (Path('dist/snake.svg'), Path('dist/snake-dark.svg')):
+                tree = ET.parse(path)
+                decorate_snake(tree.getroot(), wallpaper)
+                tree.write(path, encoding='utf-8')

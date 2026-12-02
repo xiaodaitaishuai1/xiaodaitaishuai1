@@ -9,7 +9,7 @@ on:
     paths:
       - .github/workflows/snake.yml
       - .github/scripts/snake_background.py
-      - assets/snake-wallpaper.gif
+      - assets/snake-wallpaper.mp4
 
 permissions:
   contents: write
@@ -32,8 +32,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Add the animated wallpaper to both SVGs
+      - name: Add the MP4 wallpaper to both SVGs
         run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
           python -m pip install Pillow==13.0.0
           python .github/scripts/snake_background.py
 

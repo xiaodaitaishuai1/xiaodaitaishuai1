@@ -2,11 +2,11 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg?v=wallpaper">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg?v=mp4">
   <source media="(prefers-color-scheme: light)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=wallpaper">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=mp4">
   <img width="100%" alt="Purple snake moving through the contribution grid over an animated wallpaper"
-       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=wallpaper">
+       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=mp4">
 </picture>
 
 GitHub statistics are for `xiaodaitaishuai1`. Commit counts include only commits in public repositories.

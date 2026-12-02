@@ -1,4 +1,6 @@
 import io
+import shutil
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -87,3 +89,28 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertIn('1000ms', svg.find('{*}style').text)
         self.assertIn('--ce:#eff2f566', svg.find('{*}style').text)
         self.assertEqual([rect.get('class') for rect in svg.findall('{*}rect')], ['c'])
+
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'FFmpeg is needed for the MP4 conversion test')
+    def test_mp4_decodes_as_a_full_frame_animation(self):
+        from PIL import Image
+        from snake_background import decode_wallpaper
+
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / 'source.mp4'
+            wallpaper = Path(folder) / 'wallpaper.webp'
+            frames = b''.join(Image.new('RGB', (32, 18), color).tobytes() for color in ('red', 'blue'))
+            subprocess.run([
+                'ffmpeg', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                '-s', '32x18', '-r', '2', '-i', 'pipe:0', '-pix_fmt', 'yuv420p', str(video),
+            ], input=frames, check=True)
+
+            decode_wallpaper(video, wallpaper)
+
+            with Image.open(wallpaper) as animation:
+                self.assertEqual(animation.size, (320, 180))
+                self.assertGreater(animation.n_frames, 1)
+                red = animation.convert('RGB').getpixel((0, 0))
+                animation.seek(animation.n_frames - 1)
+                blue = animation.convert('RGB').getpixel((0, 0))
+                self.assertGreater(red[0], red[2])
+                self.assertGreater(blue[2], blue[0])
