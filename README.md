@@ -2,11 +2,11 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake-dark.svg?v=wallpaper">
   <source media="(prefers-color-scheme: light)"
-          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
+          srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=wallpaper">
   <img width="100%" alt="Purple snake moving through the contribution grid over an animated wallpaper"
-       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg">
+       src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=wallpaper">
 </picture>
 
 GitHub statistics are for `xiaodaitaishuai1`. Commit counts include only commits in public repositories.
@@ -26,23 +26,23 @@ GitHub statistics are for `xiaodaitaishuai1`. Commit counts include only commits
 ## GitHub Statistics
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/metrics-dark.svg">
-  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/metrics.svg" alt="GitHub profile, activity, and community metrics for xiaodaitaishuai1" width="620">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/metrics-dark.svg?v=uniform">
+  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/metrics.svg?v=uniform" alt="GitHub profile, activity, and community metrics for xiaodaitaishuai1" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages.svg" alt="Most used languages in public repositories" width="620">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages-dark.svg?v=uniform">
+  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages.svg?v=uniform" alt="Most used languages in public repositories" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak-dark.svg">
-  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak.svg" alt="Current and longest GitHub contribution streaks" width="620">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak-dark.svg?v=uniform">
+  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak.svg?v=uniform" alt="Current and longest GitHub contribution streaks" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/activity-dark.svg">
-  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/activity.svg" alt="Daily GitHub contributions over the last 31 days" width="620">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/activity-dark.svg?v=uniform">
+  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/activity.svg?v=uniform" alt="Daily GitHub contributions over the last 31 days" width="100%">
 </picture>
 
 <!--

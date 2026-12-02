@@ -1,7 +1,9 @@
 import io
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from pathlib import Path
 
 import profile_stats
 
@@ -35,6 +37,29 @@ class ProfileStatsTests(unittest.TestCase):
         points = svg.find('.//{*}polyline').get('points').split()
         self.assertEqual(len(points), 31)
         self.assertEqual(len({point.split(',')[1] for point in points}), 3)
+
+    def test_profile_cards_have_consistent_dimensions(self):
+        theme = profile_stats.THEMES['']
+        today = date(2026, 1, 1)
+        profile = dict(login='example', followers=0, following=0, public_repos=0)
+        cards = [
+            profile_stats.render_metrics(profile, today, 0, 0, 0, 0, 0, theme),
+            profile_stats.render_streak(0, 0, theme),
+            profile_stats.render_activity({}, today, theme),
+        ]
+        language_card = '''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="165"
+            viewBox="0 0 620 165"><rect data-testid="card-bg" height="99%"/>
+            <g data-testid="card-title" transform="translate(25, 35)"/>
+            <g data-testid="main-card-body" transform="translate(0, 55)"/></svg>'''
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'languages.svg'
+            path.write_text(language_card, encoding='utf-8')
+            profile_stats.resize_language_card(path)
+            cards.append(path.read_text(encoding='utf-8'))
+
+        for card in map(ET.fromstring, cards):
+            self.assertEqual(card.get('width'), '620')
+            self.assertEqual(card.get('height'), '228')
 
     def test_snake_background_keeps_snake_timing_independent(self):
         from PIL import Image

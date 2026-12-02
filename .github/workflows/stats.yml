@@ -40,14 +40,14 @@ jobs:
         uses: readme-tools/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21
         with:
           card: top-langs
-          options: username=xiaodaitaishuai1&layout=compact&langs_count=6&bg_color=FFFFFF&border_color=D1D9E0&title_color=6D28D9&text_color=24292F
+          options: username=xiaodaitaishuai1&layout=compact&langs_count=6&card_width=620&border_radius=8&disable_animations=true&bg_color=FFFFFF&border_color=D1D9E0&title_color=6D28D9&text_color=24292F
           path: dist/languages.svg
           fail_on_error: true
       - name: Render dark language card
         uses: readme-tools/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21
         with:
           card: top-langs
-          options: username=xiaodaitaishuai1&layout=compact&langs_count=6&bg_color=0D1117&border_color=30363D&title_color=C084FC&text_color=E6EDF3
+          options: username=xiaodaitaishuai1&layout=compact&langs_count=6&card_width=620&border_radius=8&disable_animations=true&bg_color=0D1117&border_color=30363D&title_color=C084FC&text_color=E6EDF3
           path: dist/languages-dark.svg
           fail_on_error: true
       - name: Render public metrics and contribution cards

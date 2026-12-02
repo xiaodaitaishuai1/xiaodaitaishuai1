@@ -10,6 +10,8 @@ from urllib.request import Request, urlopen
 
 
 SVG = "http://www.w3.org/2000/svg"
+CARD_WIDTH = 620
+CARD_HEIGHT = 228
 THEMES = {
     "": dict(bg="#FFFFFF", border="#D1D9E0", title="#6D28D9", text="#24292F", muted="#57606A", green="#1A7F37"),
     "-dark": dict(bg="#0D1117", border="#30363D", title="#C084FC", text="#E6EDF3", muted="#9198A1", green="#3FB950"),
@@ -137,13 +139,29 @@ def public_repo_totals(user):
         page += 1
 
 
-def card_svg(title, height, theme):
-    root = ET.Element("svg", xmlns=SVG, viewBox=f"0 0 620 {height}", width="620", height=str(height),
+def card_svg(title, theme):
+    root = ET.Element("svg", xmlns=SVG, viewBox=f"0 0 {CARD_WIDTH} {CARD_HEIGHT}",
+                      width=str(CARD_WIDTH), height=str(CARD_HEIGHT),
                       role="img", **{"aria-labelledby": "title"})
     ET.SubElement(root, "title", id="title").text = title
-    ET.SubElement(root, "rect", x="0.5", y="0.5", width="619", height=str(height - 1), rx="8",
+    ET.SubElement(root, "rect", x="0.5", y="0.5", width=str(CARD_WIDTH - 1), height=str(CARD_HEIGHT - 1), rx="8",
                   fill=theme["bg"], stroke=theme["border"])
     return root
+
+
+def resize_language_card(path):
+    card = ET.parse(path)
+    root = card.getroot()
+    background = root.find(f"{{{SVG}}}rect[@data-testid='card-bg']")
+    if root.get("width") != str(CARD_WIDTH) or background is None:
+        raise ValueError("Unexpected language card dimensions or missing background")
+    # Widening happens in the renderer. Extend the viewport equally above and below its content.
+    top = (int(root.get("height")) - CARD_HEIGHT) / 2
+    root.set("height", str(CARD_HEIGHT))
+    root.set("viewBox", f"0 {top:g} {CARD_WIDTH} {CARD_HEIGHT}")
+    background.set("y", f"{top + 0.5:g}")
+    background.set("height", str(CARD_HEIGHT - 1))
+    card.write(path, encoding="utf-8")
 
 
 def svg_text(root, x, y, text, color, *, size=15, bold=False, anchor="start"):
@@ -154,7 +172,7 @@ def svg_text(root, x, y, text, color, *, size=15, bold=False, anchor="start"):
 
 
 def render_metrics(profile, joined, commits, prs, issues, stars, forks, theme):
-    root = card_svg("GitHub Metrics", 220, theme)
+    root = card_svg("GitHub Metrics", theme)
     svg_text(root, 24, 36, profile["login"], theme["title"], size=22, bold=True)
     svg_text(root, 24, 61, f"Joined GitHub on {joined:%b %d, %Y}", theme["muted"])
     activity = [("Public commits", commits), ("Pull requests opened", prs), ("Issues opened", issues)]
@@ -170,17 +188,17 @@ def render_metrics(profile, joined, commits, prs, issues, stars, forks, theme):
 
 
 def render_streak(current, longest, theme):
-    root = card_svg("Contribution Streak", 120, theme)
+    root = card_svg("Contribution Streak", theme)
     for x, label, value in ((165, "Current streak", current), (455, "Longest streak", longest)):
-        svg_text(root, x, 49, f"{value:,}", theme["title"], size=30, bold=True, anchor="middle")
-        svg_text(root, x, 83, f"{label} (days)", theme["text"], anchor="middle")
+        svg_text(root, x, 103, f"{value:,}", theme["title"], size=30, bold=True, anchor="middle")
+        svg_text(root, x, 137, f"{label} (days)", theme["text"], anchor="middle")
     return ET.tostring(root, encoding="unicode")
 
 
 def render_activity(history, today, theme):
     days = list(date_range(today - (RECENT_DAYS - 1) * ONE_DAY, today))
     counts = [history.get(day, 0) for day in days]
-    root = card_svg("Contribution Activity", 228, theme)
+    root = card_svg("Contribution Activity", theme)
     svg_text(root, 24, 34, "Contribution Activity", theme["title"], size=21, bold=True)
 
     left, right, top, bottom = 58, 578, 64, 182
@@ -219,6 +237,7 @@ if __name__ == "__main__":
     ET.register_namespace("", SVG)
     for suffix, theme in THEMES.items():
         update_card(dist / f"stats{suffix}.svg", total)
+        resize_language_card(dist / f"languages{suffix}.svg")
         cards = {
             "metrics": render_metrics(profile, joined, total, prs, issues, stars, forks, theme),
             "streak": render_streak(current, longest, theme),
