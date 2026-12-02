@@ -17,7 +17,7 @@ def decode_wallpaper(video, frames):
     subprocess.run([
         'ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin',
         '-i', str(video), '-map', '0:v:0', '-an',
-        '-vf', 'fps=12,scale=320:-2:flags=lanczos',
+        '-vf', 'fps=12,scale=640:-2:flags=lanczos',
         '-c:v', 'libwebp_anim', '-lossless', '1', '-compression_level', '2',
         '-loop', '0', str(frames),
     ], check=True)
@@ -39,7 +39,7 @@ def wallpaper_layer(x, y, width, height, wallpaper):
         duration += max(10, frame.info.get('duration', 0))
 
     encoded = BytesIO()
-    atlas.save(encoded, 'WEBP', quality=82)
+    atlas.save(encoded, 'WEBP', quality=76)
     layer = ET.Element(f'{{{SVG}}}svg', {
         'x': f'{x:g}', 'y': f'{y:g}', 'width': f'{width:g}', 'height': f'{height:g}',
         'viewBox': f'0 0 {tile_width} {tile_height}', 'overflow': 'hidden',

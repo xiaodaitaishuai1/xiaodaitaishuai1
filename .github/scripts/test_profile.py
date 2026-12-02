@@ -107,7 +107,7 @@ class ProfileStatsTests(unittest.TestCase):
             decode_wallpaper(video, wallpaper)
 
             with Image.open(wallpaper) as animation:
-                self.assertEqual(animation.size, (320, 180))
+                self.assertEqual(animation.size, (640, 360))
                 self.assertGreater(animation.n_frames, 1)
                 red = animation.convert('RGB').getpixel((0, 0))
                 animation.seek(animation.n_frames - 1)
