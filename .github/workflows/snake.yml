@@ -4,6 +4,12 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 0 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/snake.yml
+      - .github/scripts/snake_background.py
+      - assets/snake-wallpaper.gif
 
 permissions:
   contents: write
@@ -12,6 +18,9 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Generate light and dark SVGs
         uses: Platane/snk/svg-only@v3
         with:
@@ -20,31 +29,13 @@ jobs:
             dist/snake.svg?palette=github-light&color_snake=%237C3AED&color_dots=%23eff2f5,%23aceebb,%234ac26b,%232da44e,%23116329&color_dot_border=%231f23280d
             dist/snake-dark.svg?palette=github-dark&color_snake=%23C084FC&color_dots=%23151b23,%23033a16,%23196c2e,%232ea043,%2356d364&color_dot_border=%230104090d
 
-      - name: Set both animations to 0.75x speed and remove the progress bar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add the animated wallpaper to both SVGs
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import xml.etree.ElementTree as ET
-
-          svg = "http://www.w3.org/2000/svg"
-          ET.register_namespace("", svg)
-          for path in (Path("dist/snake.svg"), Path("dist/snake-dark.svg")):
-              tree = ET.parse(path)
-              root = tree.getroot()
-              # Stretch the shared timeline for the snake and the disappearing dots.
-              style = root.find(f"{{{svg}}}style")
-              style.text, durations = re.subn(
-                  r"\b(\d+)ms\b", lambda m: f"{round(int(m[1]) / 0.85)}ms", style.text
-              )
-              if not durations:
-                  raise ValueError(f"No animation duration found in {path}")
-              # snk v3 draws the bottom bar as rectangles with class "u".
-              for rect in root.findall(f"{{{svg}}}rect"):
-                  if "u" in rect.get("class", "").split():
-                      root.remove(rect)
-              tree.write(path, encoding="utf-8")
-          PY
+          python -m pip install Pillow==13.0.0
+          python .github/scripts/snake_background.py
 
       - name: Publish SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v4
