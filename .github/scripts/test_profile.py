@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from base64 import b64decode
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -69,23 +70,23 @@ class ProfileStatsTests(unittest.TestCase):
 
         frames = [Image.new('RGB', (16, 8), color) for color in ('red', 'blue')]
         source = io.BytesIO()
-        frames[0].save(source, 'GIF', save_all=True, append_images=frames[1:], duration=[50, 70])
-        source.seek(0)
+        frames[0].save(source, 'AVIF', save_all=True, append_images=frames[1:], duration=[50, 70], loop=0)
         svg = ET.fromstring('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 32 8" width="32" height="8">
             <style>:root{--ce:#eff2f5;--c0:#eff2f5}.c{animation:none 850ms linear infinite}</style>
             <rect class="c"/><rect class="u"/>
         </svg>''')
 
-        with Image.open(source) as gif:
-            decorate_snake(svg, gif)
+        decorate_snake(svg, source.getvalue())
 
         self.assertEqual(svg[0].tag, '{http://www.w3.org/2000/svg}svg')
         self.assertEqual(svg.get('viewBox'), '-2 -6 32 16')
         self.assertEqual(svg.get('height'), '16')
         self.assertEqual(svg[0].get('viewBox'), '0 0 16 8')
-        animation = svg.find('.//{*}animateTransform')
-        self.assertEqual(animation.get('dur'), '120ms')
-        self.assertEqual(animation.get('keyTimes'), '0;0.416666666667')
+        poster, animation = svg[0].findall('{*}image')
+        self.assertTrue(poster.get('href').startswith('data:image/jpeg;base64,'))
+        mime, data = animation.get('href').split(',', 1)
+        self.assertEqual(mime, 'data:image/avif;base64')
+        self.assertEqual(b64decode(data), source.getvalue())
         self.assertIn('1000ms', svg.find('{*}style').text)
         self.assertIn('--ce:#eff2f566', svg.find('{*}style').text)
         self.assertEqual([rect.get('class') for rect in svg.findall('{*}rect')], ['c'])
@@ -97,7 +98,7 @@ class ProfileStatsTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             video = Path(folder) / 'source.mp4'
-            wallpaper = Path(folder) / 'wallpaper.webp'
+            wallpaper = Path(folder) / 'wallpaper.avif'
             frames = b''.join(Image.new('RGB', (32, 18), color).tobytes() for color in ('red', 'blue'))
             subprocess.run([
                 'ffmpeg', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
@@ -107,6 +108,7 @@ class ProfileStatsTests(unittest.TestCase):
             decode_wallpaper(video, wallpaper)
 
             with Image.open(wallpaper) as animation:
+                self.assertEqual(animation.format, 'AVIF')
                 self.assertEqual(animation.size, (640, 360))
                 self.assertGreater(animation.n_frames, 1)
                 red = animation.convert('RGB').getpixel((0, 0))
