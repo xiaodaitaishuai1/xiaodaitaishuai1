@@ -9,8 +9,6 @@
        src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/output/snake.svg?v=avif">
 </picture>
 
-GitHub statistics are for `xiaodaitaishuai1`. Commit counts include only commits in public repositories.
-
 ## Tech Stack
 
 <table>
@@ -33,11 +31,6 @@ GitHub statistics are for `xiaodaitaishuai1`. Commit counts include only commits
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages-dark.svg?v=uniform">
   <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/languages.svg?v=uniform" alt="Most used languages in public repositories" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak-dark.svg?v=uniform">
-  <img src="https://raw.githubusercontent.com/xiaodaitaishuai1/xiaodaitaishuai1/refs/heads/profile-stats/streak.svg?v=uniform" alt="Current and longest GitHub contribution streaks" width="100%">
 </picture>
 
 <picture>
