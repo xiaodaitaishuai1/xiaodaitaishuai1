@@ -1,6 +1,4 @@
 import io
-import shutil
-import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -68,20 +66,21 @@ class ProfileStatsTests(unittest.TestCase):
         from PIL import Image
         from snake_background import decorate_snake
 
-        frames = [Image.new('RGB', (16, 8), color) for color in ('red', 'blue')]
+        frames = [Image.new('RGB', (608, 370), color) for color in ('red', 'blue')]
         source = io.BytesIO()
         frames[0].save(source, 'AVIF', save_all=True, append_images=frames[1:], duration=[50, 70], loop=0)
-        svg = ET.fromstring('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 32 8" width="32" height="8">
+        svg = ET.fromstring('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 880 192" width="880" height="192">
             <style>:root{--ce:#eff2f5;--c0:#eff2f5}.c{animation:none 850ms linear infinite}</style>
-            <rect class="c"/><rect class="u"/>
+            <rect class="c"/><rect class="u"/><rect class="s s0"/>
         </svg>''')
 
         decorate_snake(svg, source.getvalue())
 
         self.assertEqual(svg[0].tag, '{http://www.w3.org/2000/svg}svg')
-        self.assertEqual(svg.get('viewBox'), '-2 -6 32 16')
-        self.assertEqual(svg.get('height'), '16')
-        self.assertEqual(svg[0].get('viewBox'), '0 0 16 8')
+        self.assertEqual(svg.get('viewBox'), '0 0 880 535.526')
+        self.assertEqual(svg.get('height'), '535.526')
+        self.assertEqual(svg[0].get('viewBox'), '0 0 608 370')
+        self.assertEqual(svg[0].find('{*}rect').get('fill'), 'url(#grid-shade)')
         poster, animation = svg[0].findall('{*}image')
         self.assertTrue(poster.get('href').startswith('data:image/jpeg;base64,'))
         mime, data = animation.get('href').split(',', 1)
@@ -89,30 +88,25 @@ class ProfileStatsTests(unittest.TestCase):
         self.assertEqual(b64decode(data), source.getvalue())
         self.assertIn('1000ms', svg.find('{*}style').text)
         self.assertIn('--ce:#eff2f566', svg.find('{*}style').text)
-        self.assertEqual([rect.get('class') for rect in svg.findall('{*}rect')], ['c'])
+        grid = svg.find('{*}g')
+        self.assertEqual(grid.get('transform'), 'translate(95.5 421.526) scale(0.8125)')
+        self.assertEqual([rect.get('class') for rect in grid], ['c', 's s0'])
 
-    @unittest.skipUnless(shutil.which('ffmpeg'), 'FFmpeg is needed for the MP4 conversion test')
-    def test_mp4_decodes_as_a_full_frame_animation(self):
-        from PIL import Image
-        from snake_background import decode_wallpaper
+    def test_gif_keeps_size_and_frame_durations_in_avif(self):
+        from PIL import Image, ImageSequence
+        from snake_background import encode_wallpaper
 
         with tempfile.TemporaryDirectory() as folder:
-            video = Path(folder) / 'source.mp4'
-            wallpaper = Path(folder) / 'wallpaper.avif'
-            frames = b''.join(Image.new('RGB', (32, 18), color).tobytes() for color in ('red', 'blue'))
-            subprocess.run([
-                'ffmpeg', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                '-s', '32x18', '-r', '2', '-i', 'pipe:0', '-pix_fmt', 'yuv420p', str(video),
-            ], input=frames, check=True)
-
-            decode_wallpaper(video, wallpaper)
-
-            with Image.open(wallpaper) as animation:
+            gif = Path(folder) / 'source.gif'
+            frames = [Image.new('RGB', (32, 18), color) for color in ('red', 'blue')]
+            frames[0].save(gif, save_all=True, append_images=frames[1:], duration=[20, 70], loop=0)
+            with Image.open(io.BytesIO(encode_wallpaper(gif))) as animation:
                 self.assertEqual(animation.format, 'AVIF')
-                self.assertEqual(animation.size, (640, 360))
-                self.assertGreater(animation.n_frames, 1)
-                red = animation.convert('RGB').getpixel((0, 0))
-                animation.seek(animation.n_frames - 1)
-                blue = animation.convert('RGB').getpixel((0, 0))
+                self.assertEqual(animation.size, (32, 18))
+                red, blue = [frame.convert('RGB').getpixel((0, 0)) for frame in ImageSequence.Iterator(animation)]
+                self.assertEqual(animation.info['duration'], 70)
+                animation.seek(0)
+                animation.load()
+                self.assertEqual(animation.info['duration'], 20)
                 self.assertGreater(red[0], red[2])
                 self.assertGreater(blue[2], blue[0])
