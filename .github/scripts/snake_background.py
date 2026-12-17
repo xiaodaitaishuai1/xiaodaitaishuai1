@@ -81,7 +81,7 @@ def decorate_snake(root, wallpaper):
 
 if __name__ == '__main__':
     ET.register_namespace('', SVG)
-    wallpaper = encode_wallpaper(Path('assets/snake-wallpaper.gif'))
+    wallpaper = encode_wallpaper(Path('assets/snake-wallpaper-blink.gif'))
     for path in (Path('dist/snake.svg'), Path('dist/snake-dark.svg')):
         tree = ET.parse(path)
         decorate_snake(tree.getroot(), wallpaper)

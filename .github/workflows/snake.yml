@@ -9,7 +9,7 @@ on:
     paths:
       - .github/workflows/snake.yml
       - .github/scripts/snake_background.py
-      - assets/snake-wallpaper.gif
+      - assets/snake-wallpaper-blink.gif
 
 permissions:
   contents: write
